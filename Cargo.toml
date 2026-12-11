@@ -1,0 +1,13 @@
+[package]
+name = "climbing-grades"
+description = "Rock climbing grades conversion utility"
+readme = "README.md"
+repository = "https://github.com/JonasBurkhard/climbing-grades"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+
+[dev-dependencies]
+rstest = "0.29.1"
