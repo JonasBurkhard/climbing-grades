@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, Hash)]
 /// A grade is the community evaluation of a climbing or boulder route.
 /// It is a sector on a continious difficulty spectrum, quantified with a minimum and a maximum value.
 pub struct Grade {
@@ -10,7 +10,10 @@ pub struct Grade {
 
 impl Grade {
     pub fn new(min: u16, max: u16) -> Self {
-        Self { min, max }
+        Self {
+            min: min.min(max),
+            max: min.max(max),
+        }
     }
     pub fn mid_value(&self) -> u16 {
         (self.min + self.max) / 2
