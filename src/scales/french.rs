@@ -1,10 +1,15 @@
+use serde::Deserialize;
+use serde::Serialize;
+
 use crate::grade::ClimbingGrade;
 use crate::grade::Grade;
 use crate::grade::GradeContext;
 use std::fmt;
 
 /// The French-Grade by Francois Lambande 1980
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default, Serialize, Deserialize,
+)]
 pub enum French {
     #[default]
     One,
@@ -300,5 +305,53 @@ mod tests {
         let grade = Grade::from(font);
         let french = French::from(grade);
         assert_eq!(french, expected);
+    }
+
+    #[rstest]
+    #[case(French::One, "1")]
+    #[case(French::Two, "2")]
+    #[case(French::ThreeA, "3a")]
+    #[case(French::ThreeAPlus, "3a+")]
+    #[case(French::ThreeB, "3b")]
+    #[case(French::ThreeBPlus, "3b+")]
+    #[case(French::ThreeC, "3c")]
+    #[case(French::ThreeCPlus, "3c+")]
+    #[case(French::FourA, "4a")]
+    #[case(French::FourAPlus, "4a+")]
+    #[case(French::FourB, "4b")]
+    #[case(French::FourBPlus, "4b+")]
+    #[case(French::FourC, "4c")]
+    #[case(French::FourCPlus, "4c+")]
+    #[case(French::FiveA, "5a")]
+    #[case(French::FiveAPlus, "5a+")]
+    #[case(French::FiveB, "5b")]
+    #[case(French::FiveBPlus, "5b+")]
+    #[case(French::FiveC, "5c")]
+    #[case(French::FiveCPlus, "5c+")]
+    #[case(French::SixA, "6a")]
+    #[case(French::SixAPlus, "6a+")]
+    #[case(French::SixB, "6b")]
+    #[case(French::SixBPlus, "6b+")]
+    #[case(French::SixC, "6c")]
+    #[case(French::SixCPlus, "6c+")]
+    #[case(French::SevenA, "7a")]
+    #[case(French::SevenAPlus, "7a+")]
+    #[case(French::SevenB, "7b")]
+    #[case(French::SevenBPlus, "7b+")]
+    #[case(French::SevenC, "7c")]
+    #[case(French::SevenCPlus, "7c+")]
+    #[case(French::EightA, "8a")]
+    #[case(French::EightAPlus, "8a+")]
+    #[case(French::EightB, "8b")]
+    #[case(French::EightBPlus, "8b+")]
+    #[case(French::EightC, "8c")]
+    #[case(French::EightCPlus, "8c+")]
+    #[case(French::NineA, "9a")]
+    #[case(French::NineAPlus, "9a+")]
+    #[case(French::NineB, "9b")]
+    #[case(French::NineBPlus, "9b+")]
+    #[case(French::NineC, "9c")]
+    fn french_display_returns_correct_grade(#[case] french: French, #[case] expected: &str) {
+        assert_eq!(french.to_string(), expected);
     }
 }

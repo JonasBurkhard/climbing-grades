@@ -1,10 +1,15 @@
+use serde::Deserialize;
+use serde::Serialize;
+
 use crate::grade::ClimbingGrade;
 use crate::grade::Grade;
 use crate::grade::GradeContext;
 use std::fmt;
 
 /// The IRCRA Reporting Scale by the international rock climbing research association 2016
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default, Serialize, Deserialize,
+)]
 pub enum Ircra {
     #[default]
     One,
@@ -272,5 +277,43 @@ mod tests {
         let grade: Grade = Grade::from(french);
         let ircra_grade: Ircra = Ircra::from(grade);
         assert_eq!(ircra_grade, expected);
+    }
+
+    #[rstest]
+    #[case(Ircra::One, "1")]
+    #[case(Ircra::Two, "2")]
+    #[case(Ircra::Three, "3")]
+    #[case(Ircra::Four, "4")]
+    #[case(Ircra::Five, "5")]
+    #[case(Ircra::Six, "6")]
+    #[case(Ircra::Seven, "7")]
+    #[case(Ircra::Eight, "8")]
+    #[case(Ircra::Nine, "9")]
+    #[case(Ircra::Ten, "10")]
+    #[case(Ircra::Eleven, "11")]
+    #[case(Ircra::Twelve, "12")]
+    #[case(Ircra::Thirteen, "13")]
+    #[case(Ircra::Fourteen, "14")]
+    #[case(Ircra::Fifteen, "15")]
+    #[case(Ircra::Sixteen, "16")]
+    #[case(Ircra::Seventeen, "17")]
+    #[case(Ircra::Eighteen, "18")]
+    #[case(Ircra::Nineteen, "19")]
+    #[case(Ircra::Twenty, "20")]
+    #[case(Ircra::TwentyOne, "21")]
+    #[case(Ircra::TwentyTwo, "22")]
+    #[case(Ircra::TwentyThree, "23")]
+    #[case(Ircra::TwentyFour, "24")]
+    #[case(Ircra::TwentyFive, "25")]
+    #[case(Ircra::TwentySix, "26")]
+    #[case(Ircra::TwentySeven, "27")]
+    #[case(Ircra::TwentyEight, "28")]
+    #[case(Ircra::TwentyNine, "29")]
+    #[case(Ircra::Thirty, "30")]
+    #[case(Ircra::ThirtyOne, "31")]
+    #[case(Ircra::ThirtyTwo, "32")]
+    #[case(Ircra::ThirtyThree, "33")]
+    fn ircra_display_returns_correct_grade(#[case] ircra: Ircra, #[case] expected: &str) {
+        assert_eq!(ircra.to_string(), expected);
     }
 }

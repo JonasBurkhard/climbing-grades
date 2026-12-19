@@ -1,10 +1,15 @@
+use serde::Deserialize;
+use serde::Serialize;
+
 use crate::grade::ClimbingGrade;
 use crate::grade::Grade;
 use crate::grade::GradeContext;
 use std::fmt;
 
 /// The Font-Grade from the "fontainebleau climbing area"
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default, Serialize, Deserialize,
+)]
 pub enum Font {
     #[default]
     One,
@@ -250,5 +255,36 @@ mod tests {
         let grade: Grade = Grade::from(french);
         let font_grade: Font = Font::from(grade);
         assert_eq!(font_grade, expected);
+    }
+
+    #[rstest]
+    #[case(Font::One, "1")]
+    #[case(Font::Two, "2")]
+    #[case(Font::Three, "3")]
+    #[case(Font::Four, "4")]
+    #[case(Font::FourPlus, "4+")]
+    #[case(Font::Five, "5")]
+    #[case(Font::FivePlus, "5+")]
+    #[case(Font::SixA, "6A")]
+    #[case(Font::SixAPlus, "6A+")]
+    #[case(Font::SixB, "6B")]
+    #[case(Font::SixBPlus, "6B+")]
+    #[case(Font::SixC, "6C")]
+    #[case(Font::SixCPlus, "6C+")]
+    #[case(Font::SevenA, "7A")]
+    #[case(Font::SevenAPlus, "7A+")]
+    #[case(Font::SevenB, "7B")]
+    #[case(Font::SevenBPlus, "7B+")]
+    #[case(Font::SevenC, "7C")]
+    #[case(Font::SevenCPlus, "7C+")]
+    #[case(Font::EightA, "8A")]
+    #[case(Font::EightAPlus, "8A+")]
+    #[case(Font::EightB, "8B")]
+    #[case(Font::EightBPlus, "8B+")]
+    #[case(Font::EightC, "8C")]
+    #[case(Font::EightCPlus, "8C+")]
+    #[case(Font::NineA, "9A")]
+    fn font_display_returns_correct_grade(#[case] font: Font, #[case] expected: &str) {
+        assert_eq!(font.to_string(), expected);
     }
 }
