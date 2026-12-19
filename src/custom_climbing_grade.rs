@@ -28,7 +28,7 @@ impl<G: ClimbingGrade> ClimbingGrade for CustomMapping<G> {
     fn to_grade(&self) -> Grade {
         let from: Grade = self.from.to_grade();
         let to: Grade = self.to.to_grade();
-        return Grade::new(*from.min(), *to.max());
+        return Grade::new(*from.min_value(), *to.max_value());
     }
 }
 
@@ -94,17 +94,17 @@ impl<C: GradeContext> GradeContext for CustomGradeContext<C> {
             .iter()
             .find(|mapping| {
                 let range = mapping.to_grade();
-                (*range.min()..*range.max()).contains(&mid)
+                (*range.min_value()..*range.max_value()).contains(&mid)
             })
             .or_else(|| {
                 self.mappings.iter().min_by_key(|mapping| {
                     let range = mapping.to_grade();
-                    let distance = if mid < *range.min() {
-                        *range.min() - mid
+                    let distance = if mid < *range.min_value() {
+                        *range.min_value() - mid
                     } else {
-                        mid - *range.max()
+                        mid - *range.max_value()
                     };
-                    (distance, *range.min())
+                    (distance, *range.min_value())
                 })
             })
             .expect("CustomGradeContext must contain at least one mapping");
@@ -180,12 +180,19 @@ mod tests {
 
     #[test]
     fn returns_error_for_unknown_name() {
+        use crate::error::ClimbingGradesError;
         let context: CustomGradeContext<French> = CustomGradeContext::new(HashSet::from([
             CustomMapping::new(French::FiveA, French::SixA, String::from("Beginner")),
             CustomMapping::new(French::SixA, French::SevenA, String::from("Advanced")),
         ]))
         .unwrap();
-        assert!(context.climbing_grade("Unknown").is_err());
+        let result = context.climbing_grade("Unknown");
+        assert!(matches!(
+            result,
+            Err(ClimbingGradesError::CustomGrade(
+                CustomGradeError::NoSuchMapping
+            ))
+        ));
     }
 
     #[test]
